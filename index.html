@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevConnect | Network with Developers Worldwide</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #1a73e8;
+            --primary-dark: #0d62d9;
+            --secondary-color: #34a853;
+            --accent-color: #fbbc05;
+            --danger-color: #ea4335;
+            --dark-color: #202124;
+            --darker-color: #171717;
+            --light-color: #ffffff;
+            --gray-color: #5f6368;
+            --light-gray: #f1f3f4;
+            --border-color: #dadce0;
+            --card-bg: #ffffff;
+            --sidebar-bg: #f8f9fa;
+            --hover-color: #f8f9fa;
+            --success-color: #0f9d58;
+            --warning-color: #f4b400;
+            --border-radius: 12px;
+            --box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+            --box-shadow-hover: 0 14px 28px rgba(0,0,0,0.12), 0 10px 10px rgba(0,0,0,0.12);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #202124;
+            background-color: #f8f9fa;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--dark-color);
+            position: relative;
+            display: inline-block;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--dark-color);
+        }
+
+        h4 {
+            font-size: 1.2rem;
+            color: var(--dark-color);
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--gray-color);
+            font-size: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--box-shadow-hover);
+            text-decoration: none;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+        }
+
+        .btn-success:hover {
+            background-color: #0b8c4a;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-color);
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--gray-color);
+            padding: 8px 0;
+            position: relative;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding-top: 140px;
+            padding-bottom: 80px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(26, 115, 232, 0.1) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero-content h1 {
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            max-width: 90%;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .hero-stat-label {
+            font-size: 0.95rem;
+            color: var(--gray-color);
+        }
+
+        .hero-preview {
+            flex: 1;
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow-hover);
+            border: 1px solid var(--border-color);
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: var(--transition);
+        }
+
+        .hero-preview:hover {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+
+        .preview-header {
+            background: var(--primary-color);
+            padding: 20px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .preview-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .preview-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .preview-content {
+            padding: 30px;
+        }
+
+        .preview-post {
+            background: var(--light-gray);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .preview-post-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        /* Platform Demo */
+        .platform-section {
+            background-color: white;
+        }
+
+        .platform-container {
+            display: grid;
+            grid-template-columns: 280px 1fr 350px;
+            gap: 30px;
+            min-height: 800px;
+        }
+
+        /* Sidebar */
+        .platform-sidebar {
+            background: var(--sidebar-bg);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            border: 1px solid var(--border-color);
+        }
+
+        .user-profile-card {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .user-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            font-weight: 700;
+            border: 4px solid white;
+            box-shadow: var(--box-shadow);
+        }
+
+        .user-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .user-stat {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+        }
+
+        .user-stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .user-stat-label {
+            font-size: 0.85rem;
+            color: var(--gray-color);
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            color: var(--gray-color);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .sidebar-nav a:hover {
+            background: var(--hover-color);
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .sidebar-nav a.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Main Feed */
+        .platform-main {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .create-post {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .post-input {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .post-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+        }
+
+        .post-textarea {
+            flex: 1;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            resize: vertical;
+            min-height: 100px;
+            transition: var(--transition);
+        }
+
+        .post-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
+        }
+
+        .post-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .post-options {
+            display: flex;
+            gap: 20px;
+        }
+
+        .post-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray-color);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .post-option:hover {
+            color: var(--primary-color);
+        }
+
+        /* Feed Posts */
+        .feed-posts {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .post-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .post-card:hover {
+            box-shadow: var(--box-shadow-hover);
+        }
+
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .post-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .post-user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-color), var(--danger-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .post-user-info h4 {
+            margin-bottom: 5px;
+        }
+
+        .post-time {
+            font-size: 0.9rem;
+            color: var(--gray-color);
+        }
+
+        .post-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .post-tag {
+            background: var(--light-gray);
+            color: var(--gray-color);
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .post-actions-bar {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .post-action {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray-color);
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+
+        .post-action:hover {
+            background: var(--hover-color);
+            color: var(--primary-color);
+        }
+
+        .post-action.liked {
+            color: var(--danger-color);
+        }
+
+        /* Right Sidebar */
+        .platform-rightbar {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .trending-card, .suggestions-card, .events-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .trending-list, .suggestions-list, .events-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .trending-item, .suggestion-item, .event-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .trending-item:hover, .suggestion-item:hover, .event-item:hover {
+            background: var(--hover-color);
+        }
+
+        .trending-number {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            width: 30px;
+            text-align: center;
+        }
+
+        .suggestion-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .event-date {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: var(--primary-color);
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            min-width: 60px;
+            flex-shrink: 0;
+        }
+
+        .event-day {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .event-month {
+            font-size: 0.9rem;
+        }
+
+        /* Features Section */
+        .features-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 40px 30px;
+            box-shadow: var(--box-shadow);
+            border: 1px solid var(--border-color);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--box-shadow-hover);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+            color: white;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: var(--dark-color);
+            color: white;
+        }
+
+        .stats-section h2, .stats-section p {
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+
+        .stat-value {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--accent-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .cta-section h2, .cta-section p {
+            color: white;
+        }
+
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .cta-buttons .btn {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        .cta-buttons .btn-outline {
+            background: transparent;
+            border-color: white;
+            color: white;
+        }
+
+        .cta-buttons .btn-outline:hover {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--darker-color);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #b0b7c3;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            text-decoration: none;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            color: white;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-color);
+            transform: translateY(-5px);
+            text-decoration: none;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #b0b7c3;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .platform-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .platform-sidebar, .platform-rightbar {
+                display: none;
+            }
+            
+            .hero-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-content p {
+                max-width: 100%;
+            }
+            
+            .hero-stats {
+                justify-content: center;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero {
+                padding-top: 120px;
+                padding-bottom: 60px;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .post-actions {
+                flex-direction: column;
+                gap: 15px;
+                align-items: stretch;
+            }
+            
+            .post-options {
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-code-branch"></i>
+                Dev<span>Connect</span>
+            </a>
+            <div class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#platform">Platform</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#community">Community</a></li>
+                <li><a href="#cta" class="btn btn-small">Join Free</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1>Connect with Developers Worldwide</h1>
+                <p>Join the largest network of developers, share projects, collaborate on open source, and grow your career together.</p>
+                <div class="hero-buttons">
+                    <a href="#platform" class="btn">
+                        <i class="fas fa-rocket"></i> Explore Platform
+                    </a>
+                    <a href="#cta" class="btn btn-outline">
+                        <i class="fas fa-user-plus"></i> Join Community
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">250K+</div>
+                        <div class="hero-stat-label">Developers</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">50K+</div>
+                        <div class="hero-stat-label">Projects Shared</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">10K+</div>
+                        <div class="hero-stat-label">Collaborations</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-preview">
+                <div class="preview-header">
+                    <div class="preview-user">
+                        <div class="preview-avatar">AC</div>
+                        <div>
+                            <h4 style="color: white; margin: 0;">Alex Chen</h4>
+                            <p style="color: rgba(255,255,255,0.8); margin: 0; font-size: 0.9rem;">Posted 2 hours ago</p>
+                        </div>
+                    </div>
+                    <i class="fas fa-ellipsis-h" style="color: white; cursor: pointer;"></i>
+                </div>
+                <div class="preview-content">
+                    <div class="preview-post">
+                        <div class="preview-post-header">
+                            <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #34a853, #fbbc05); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700;">MJ</div>
+                            <div>
+                                <h4 style="margin: 0;">Maria Johnson</h4>
+                                <p style="color: var(--gray-color); margin: 0; font-size: 0.9rem;">Just launched my new open-source project!</p>
+                            </div>
+                        </div>
+                        <p>Check out DevTools - a collection of productivity tools for developers. Built with React, TypeScript, and Node.js. Looking for contributors!</p>
+                        <div style="display: flex; gap: 10px; margin-top: 15px;">
+                            <span style="background: var(--light-gray); padding: 5px 12px; border-radius: 50px; font-size: 0.85rem;">#opensource</span>
+                            <span style="background: var(--light-gray); padding: 5px 12px; border-radius: 50px; font-size: 0.85rem;">#react</span>
+                            <span style="background: var(--light-gray); padding: 5px 12px; border-radius: 50px; font-size: 0.85rem;">#typescript</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; justify-content: space-around; padding-top: 15px; border-top: 1px solid var(--border-color);">
+                        <div style="display: flex; align-items: center; gap: 5px; color: var(--gray-color);">
+                            <i class="far fa-heart"></i> 42
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 5px; color: var(--gray-color);">
+                            <i class="far fa-comment"></i> 12
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 5px; color: var(--gray-color);">
+                            <i class="fas fa-share"></i> Share
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platform Demo -->
+    <section class="platform-section" id="platform">
+        <div class="container">
+            <div class="section-title">
+                <h2>Developer Networking Platform</h2>
+                <p>Experience how developers connect and collaborate</p>
+            </div>
+            
+            <div class="platform-container">
+                <!-- Left Sidebar -->
+                <div class="platform-sidebar">
+                    <div class="user-profile-card">
+                        <div class="user-avatar">AC</div>
+                        <h3>Alex Chen</h3>
+                        <p style="color: var(--primary-color); font-weight: 500;">Senior Full-Stack Developer</p>
+                        <p style="font-size: 0.9rem;">San Francisco, CA · Open to collaboration</p>
+                        <div class="user-stats">
+                            <div class="user-stat">
+                                <div class="user-stat-value">247</div>
+                                <div class="user-stat-label">Connections</div>
+                            </div>
+                            <div class="user-stat">
+                                <div class="user-stat-value">42</div>
+                                <div class="user-stat-label">Projects</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <ul class="sidebar-nav">
+                        <li><a href="#" class="active"><i class="fas fa-home"></i> Feed</a></li>
+                        <li><a href="#"><i class="fas fa-user-friends"></i> Network</a></li>
+                        <li><a href="#"><i class="fas fa-briefcase"></i> Jobs</a></li>
+                        <li><a href="#"><i class="fas fa-code"></i> Projects</a></li>
+                        <li><a href="#"><i class="fas fa-comments"></i> Messages</a></li>
+                        <li><a href="#"><i class="fas fa-calendar-alt"></i> Events</a></li>
+                        <li><a href="#"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                        <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                    </ul>
+                </div>
+
+                <!-- Main Feed -->
+                <div class="platform-main">
+                    <div class="create-post">
+                        <div class="post-input">
+                            <div class="post-avatar">AC</div>
+                            <textarea class="post-textarea" placeholder="Share a project, ask a question, or start a discussion...">Just deployed my new portfolio website! Built with React, TypeScript, and TailwindCSS. Check it out and let me know what you think!</textarea>
+                        </div>
+                        <div class="post-actions">
+                            <div class="post-options">
+                                <div class="post-option">
+                                    <i class="fas fa-image"></i>
+                                    <span>Image</span>
+                                </div>
+                                <div class="post-option">
+                                    <i class="fas fa-code"></i>
+                                    <span>Code</span>
+                                </div>
+                                <div class="post-option">
+                                    <i class="fas fa-link"></i>
+                                    <span>Link</span>
+                                </div>
+                                <div class="post-option">
+                                    <i class="fas fa-hashtag"></i>
+                                    <span>Tag</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-success">
+                                <i class="fas fa-paper-plane"></i> Post
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="feed-posts">
+                        <!-- Post 1 -->
+                        <div class="post-card">
+                            <div class="post-header">
+                                <div class="post-user">
+                                    <div class="post-user-avatar">MJ</div>
+                                    <div class="post-user-info">
+                                        <h4>Maria Johnson</h4>
+                                        <p class="post-time">Senior React Developer · 2 hours ago</p>
+                                    </div>
+                                </div>
+                                <i class="fas fa-ellipsis-h" style="color: var(--gray-color); cursor: pointer;"></i>
+                            </div>
+                            <p>Looking for beta testers for our new developer tool! 🚀</p>
+                            <p>CodeCollab is a real-time collaborative editor with built-in video chat. Perfect for remote pair programming and technical interviews. Built with WebRTC and React.</p>
+                            <div class="post-tags">
+                                <span class="post-tag">#react</span>
+                                <span class="post-tag">#webrtc</span>
+                                <span class="post-tag">#opensource</span>
+                                <span class="post-tag">#betatesting</span>
+                            </div>
+                            <div class="post-actions-bar">
+                                <div class="post-action">
+                                    <i class="far fa-heart"></i>
+                                    <span>Like</span>
+                                </div>
+                                <div class="post-action">
+                                    <i class="far fa-comment"></i>
+                                    <span>Comment</span>
+                                </div>
+                                <div class="post-action">
+                                    <i class="fas fa-share"></i>
+                                    <span>Share</span>
+                                </div>
+                                <div class="post-action">
+                                    <i class="far fa-bookmark"></i>
+                                    <span>Save</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Post 2 -->
+                        <div class="post-card">
+                            <div class="post-header">
+                                <div class="post-user">
+                                    <div class="post-user-avatar">SR</div>
+                                    <div class="post-user-info">
+                                        <h4>Sam Rivera</h4>
+                                        <p class="post-time">DevOps Engineer · 5 hours ago</p>
+                                    </div>
+                                </div>
+                                <i class="fas fa-ellipsis-h" style="color: var(--gray-color); cursor: pointer;"></i>
+                            </div>
+                            <p>Just open-sourced our Kubernetes monitoring dashboard! 📊</p>
+                            <p>After months of development, we're excited to share K8sMonitor - a comprehensive monitoring solution for Kubernetes clusters. Features real-time metrics, alerting, and beautiful dashboards.</p>
+                            <div class="post-tags">
+                                <span class="post-tag">#kubernetes</span>
+                                <span class="post-tag">#devops</span>
+                                <span class="post-tag">#monitoring</span>
+                                <span class="post-tag">#golang</span>
+                            </div>
+                            <div class="post-actions-bar">
+                                <div class="post-action liked">
+                                    <i class="fas fa-heart"></i>
+                                    <span>128 Likes</span>
+                                </div>
+                                <div class="post-action">
+                                    <i class="far fa-comment"></i>
+                                    <span>24 Comments</span>
+                                </div>
+                                <div class="post-action">
+                                    <i class="fas fa-share"></i>
+                                    <span>Share</span>
+                                </div>
+                                <div class="post-action">
+                                    <i class="far fa-bookmark"></i>
+                                    <span>Save</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Post 3 -->
+                        <div class="post-card">
+                            <div class="post-header">
+                                <div class="post-user">
+                                    <div class="post-user-avatar">TJ</div>
+                                    <div class="post-user-info">
+                                        <h4>Taylor Jones</h4>
+                                        <p class="post-time">Python Developer · 1 day ago</p>
+                                    </div>
+                                </div>
+                                <i class="fas fa-ellipsis-h" style="color: var(--gray-color); cursor: pointer;"></i>
+                            </div>
+                            <p>Question for the community: What's your preferred stack for building REST APIs in 2024? 🤔</p>
+                            <p>I'm starting a new project and deciding between FastAPI (Python), Express.js (Node), or Go with Gin. Looking for opinions on performance, developer experience, and ecosystem.</p>
+                            <div class="post-tags">
+                                <span class="post-tag">#python</span>
+                                <span class="post-tag">#nodejs</span>
+                                <span class="post-tag">#golang</span>
+                                <span class="post-tag">#webdev</span>
+                            </div>
+                            <div class="post-actions-bar">
+                                <div class="post-action">
+                                    <i class="far fa-heart"></i>
+                                    <span>87 Likes</span>
+                                </div>
+                                <div class="post-action">
+                                    <i class="far fa-comment"></i>
+                                    <span>42 Comments</span>
+                                </div>
+                                <div class="post-action">
+                                    <i class="fas fa-share"></i>
+                                    <span>Share</span>
+                                </div>
+                                <div class="post-action">
+                                    <i class="far fa-bookmark"></i>
+                                    <span>Save</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Sidebar -->
+                <div class="platform-rightbar">
+                    <div class="trending-card">
+                        <h4>Trending Topics</h4>
+                        <div class="trending-list">
+                            <div class="trending-item">
+                                <div class="trending-number">1</div>
+                                <div>
+                                    <div style="font-weight: 500;">Web3 Development</div>
+                                    <div style="font-size: 0.9rem; color: var(--gray-color);">2.5K posts</div>
+                                </div>
+                            </div>
+                            <div class="trending-item">
+                                <div class="trending-number">2</div>
+                                <div>
+                                    <div style="font-weight: 500;">AI/ML Tools</div>
+                                    <div style="font-size: 0.9rem; color: var(--gray-color);">1.8K posts</div>
+                                </div>
+                            </div>
+                            <div class="trending-item">
+                                <div class="trending-number">3</div>
+                                <div>
+                                    <div style="font-weight: 500;">Rust Adoption</div>
+                                    <div style="font-size: 0.9rem; color: var(--gray-color);">1.2K posts</div>
+                                </div>
+                            </div>
+                            <div class="trending-item">
+                                <div class="trending-number">4</div>
+                                <div>
+                                    <div style="font-weight: 500;">Remote Work Tools</div>
+                                    <div style="font-size: 0.9rem; color: var(--gray-color);">980 posts</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="suggestions-card">
+                        <h4>Developers to Follow</h4>
+                        <div class="suggestions-list">
+                            <div class="suggestion-item">
+                                <div class="suggestion-avatar">LK</div>
+                                <div>
+                                    <div style="font-weight: 500;">Lisa Kim</div>
+                                    <div style="font-size: 0.9rem; color: var(--gray-color);">ML Engineer @Google</div>
+                                </div>
+                                <button class="btn btn-small" style="margin-left: auto;">Follow</button>
+                            </div>
+                            <div class="suggestion-item">
+                                <div class="suggestion-avatar">DR</div>
+                                <div>
+                                    <div style="font-weight: 500;">David Rodriguez</div>
+                                    <div style="font-size: 0.9rem; color: var(--gray-color);">Open Source Maintainer</div>
+                                </div>
+                                <button class="btn btn-small" style="margin-left: auto;">Follow</button>
+                            </div>
+                            <div class="suggestion-item">
+                                <div class="suggestion-avatar">PC</div>
+                                <div>
+                                    <div style="font-weight: 500;">Priya Chen</div>
+                                    <div style="font-size: 0.9rem; color: var(--gray-color);">DevRel @Vercel</div>
+                                </div>
+                                <button class="btn btn-small" style="margin-left: auto;">Follow</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="events-card">
+                        <h4>Upcoming Events</h4>
+                        <div class="events-list">
+                            <div class="event-item">
+                                <div class="event-date">
+                                    <div class="event-day">15</div>
+                                    <div class="event-month">JAN</div>
+                                </div>
+                                <div>
+                                    <div style="font-weight: 500;">React Conf 2024</div>
+                                    <div style="font-size: 0.9rem; color: var(--gray-color);">Virtual · 10AM PST</div>
+                                </div>
+                            </div>
+                            <div class="event-item">
+                                <div class="event-date">
+                                    <div class="event-day">22</div>
+                                    <div class="event-month">JAN</div>
+                                </div>
+                                <div>
+                                    <div style="font-weight: 500;">Open Source Hackathon</div>
+                                    <div style="font-size: 0.9rem; color: var(--gray-color);">Global · 48 hours</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Developers Love DevConnect</h2>
+                <p>Built specifically for the developer community</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Project Showcase</h3>
+                    <p>Share your work with syntax-highlighted code snippets, live demos, and detailed documentation.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Smart Matching</h3>
+                    <p>Connect with developers who share your tech stack, interests, and career goals automatically.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Job Network</h3>
+                    <p>Find opportunities from tech companies looking for developers with your specific skills.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Tech Discussions</h3>
+                    <p>Participate in focused discussions about programming languages, frameworks, and best practices.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Collaboration Tools</h3>
+                    <p>Built-in tools for code reviews, pair programming, and open-source collaboration.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Career Analytics</h3>
+                    <p>Track your growth, skill development, and network expansion with detailed insights.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section" id="community">
+        <div class="container">
+            <div class="section-title">
+                <h2>Growing Developer Community</h2>
+                <p>Join thousands of developers already connected</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <div class="stat-value">250K+</div>
+                    <h4>Active Developers</h4>
+                    <p>From beginners to senior engineers</p>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                    <div class="stat-value">50K+</div>
+                    <h4>Projects Shared</h4>
+                    <p>Open source and personal projects</p>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="stat-value">10K+</div>
+                    <h4>Collaborations</h4>
+                    <p>Successful partnerships formed</p>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="stat-value">5K+</div>
+                    <h4>Jobs Found</h4>
+                    <p>Through DevConnect connections</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Start Connecting Today</h2>
+                <p>Join the fastest growing developer community. Share your work, learn from others, and advance your career.</p>
+                <div class="cta-buttons">
+                    <a href="#" class="btn">
+                        <i class="fas fa-user-plus"></i> Create Free Account
+                    </a>
+                    <a href="#platform" class="btn btn-outline">
+                        <i class="fas fa-play-circle"></i> See Platform Demo
+                    </a>
+                </div>
+                <p style="margin-top: 30px; font-size: 0.9rem; opacity: 0.9;">No credit card required · Always free for developers</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>DevConnect</h4>
+                    <p>The premier networking platform for developers worldwide. Connect, collaborate, and grow together.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Feed</a></li>
+                        <li><a href="#">Network</a></li>
+                        <li><a href="#">Projects</a></li>
+                        <li><a href="#">Jobs</a></li>
+                        <li><a href="#">Events</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">API</a></li>
+                        <li><a href="#">Community Guidelines</a></li>
+                        <li><a href="#">Help Center</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Privacy</a></li>
+                        <li><a href="#">Terms</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 DevConnect. A portfolio project demonstrating social networking features for developers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+        const postTextarea = document.querySelector('.post-textarea');
+        const postBtn = document.querySelector('.btn-success');
+        const likeButtons = document.querySelectorAll('.post-action:first-child');
+        const followButtons = document.querySelectorAll('.suggestion-item .btn');
+        const sidebarLinks = document.querySelectorAll('.sidebar-nav a');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEventListeners();
+            setupSmoothScrolling();
+            initializeDemoInteractions();
+        });
+
+        // Setup Event Listeners
+        function setupEventListeners() {
+            // Mobile menu toggle
+            mobileToggle.addEventListener('click', toggleMobileMenu);
+            
+            // Post submission
+            postBtn.addEventListener('click', createPost);
+            postTextarea.addEventListener('keypress', function(e) {
+                if (e.ctrlKey && e.key === 'Enter') {
+                    createPost();
+                }
+            });
+            
+            // Like buttons
+            likeButtons.forEach(btn => {
+                btn.addEventListener('click', toggleLike);
+            });
+            
+            // Follow buttons
+            followButtons.forEach(btn => {
+                btn.addEventListener('click', toggleFollow);
+            });
+            
+            // Sidebar navigation
+            sidebarLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    sidebarLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    showNotification(`Switched to ${this.textContent.trim()}`);
+                });
+            });
+            
+            // Close mobile menu when clicking a link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    mobileToggle.querySelector('i').classList.remove('fa-times');
+                    mobileToggle.querySelector('i').classList.add('fa-bars');
+                });
+            });
+        }
+
+        // Setup Smooth Scrolling
+        function setupSmoothScrolling() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        // Initialize Demo Interactions
+        function initializeDemoInteractions() {
+            // Post action buttons
+            document.querySelectorAll('.post-action').forEach(action => {
+                action.addEventListener('click', function() {
+                    const actionType = this.querySelector('span').textContent;
+                    if (actionType === 'Like' || actionType === '128 Likes' || actionType === '87 Likes') {
+                        toggleLike.call(this);
+                    } else {
+                        showNotification(`${actionType} action clicked`);
+                    }
+                });
+            });
+            
+            // Post options
+            document.querySelectorAll('.post-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const optionType = this.querySelector('span').textContent;
+                    showNotification(`${optionType} option selected`);
+                });
+            });
+            
+            // Ellipsis menus
+            document.querySelectorAll('.fa-ellipsis-h').forEach(icon => {
+                icon.addEventListener('click', function() {
+                    showNotification('Post menu opened');
+                });
+            });
+        }
+
+        // Toggle Mobile Menu
+        function toggleMobileMenu() {
+            navLinks.classList.toggle('active');
+            mobileToggle.querySelector('i').classList.toggle('fa-bars');
+            mobileToggle.querySelector('i').classList.toggle('fa-times');
+        }
+
+        // Create Post
+        function createPost() {
+            const content = postTextarea.value.trim();
+            if (!content) {
+                showNotification('Please enter some content to post');
+                return;
+            }
+            
+            // Create new post element
+            const postsContainer = document.querySelector('.feed-posts');
+            const newPost = document.createElement('div');
+            newPost.className = 'post-card';
+            newPost.innerHTML = `
+                <div class="post-header">
+                    <div class="post-user">
+                        <div class="post-user-avatar">AC</div>
+                        <div class="post-user-info">
+                            <h4>Alex Chen</h4>
+                            <p class="post-time">Just now</p>
+                        </div>
+                    </div>
+                    <i class="fas fa-ellipsis-h" style="color: var(--gray-color); cursor: pointer;"></i>
+                </div>
+                <p>${content}</p>
+                <div class="post-tags">
+                    <span class="post-tag">#update</span>
+                    <span class="post-tag">#community</span>
+                </div>
+                <div class="post-actions-bar">
+                    <div class="post-action">
+                        <i class="far fa-heart"></i>
+                        <span>Like</span>
+                    </div>
+                    <div class="post-action">
+                        <i class="far fa-comment"></i>
+                        <span>Comment</span>
+                    </div>
+                    <div class="post-action">
+                        <i class="fas fa-share"></i>
+                        <span>Share</span>
+                    </div>
+                    <div class="post-action">
+                        <i class="far fa-bookmark"></i>
+                        <span>Save</span>
+                    </div>
+                </div>
+            `;
+            
+            // Add to top of feed
+            postsContainer.prepend(newPost);
+            
+            // Clear textarea
+            postTextarea.value = '';
+            
+            // Add event listeners to new post
+            newPost.querySelector('.post-action:first-child').addEventListener('click', toggleLike);
+            newPost.querySelector('.fa-ellipsis-h').addEventListener('click', function() {
+                showNotification('Post menu opened');
+            });
+            
+            showNotification('Post published successfully!');
+            
+            // Simulate some likes/comments
+            setTimeout(() => {
+                const likeBtn = newPost.querySelector('.post-action:first-child');
+                likeBtn.innerHTML = '<i class="far fa-heart"></i> <span>1 Like</span>';
+            }, 2000);
+        }
+
+        // Toggle Like
+        function toggleLike() {
+            const icon = this.querySelector('i');
+            const text = this.querySelector('span');
+            
+            if (icon.classList.contains('far')) {
+                // Like
+                icon.classList.remove('far');
+                icon.classList.add('fas');
+                this.classList.add('liked');
+                
+                const currentLikes = parseInt(text.textContent) || 0;
+                text.textContent = currentLikes + 1 + ' Likes';
+                
+                // Show notification for first like
+                if (currentLikes === 0) {
+                    showNotification('Post liked!');
+                }
+            } else {
+                // Unlike
+                icon.classList.remove('fas');
+                icon.classList.add('far');
+                this.classList.remove('liked');
+                
+                const currentLikes = parseInt(text.textContent) || 1;
+                if (currentLikes > 1) {
+                    text.textContent = currentLikes - 1 + ' Likes';
+                } else {
+                    text.textContent = 'Like';
+                }
+            }
+        }
+
+        // Toggle Follow
+        function toggleFollow() {
+            if (this.textContent === 'Follow') {
+                this.textContent = 'Following';
+                this.classList.add('btn-success');
+                showNotification('Developer followed!');
+                
+                // Update connections count
+                const connectionsElement = document.querySelector('.user-stat-value');
+                const currentConnections = parseInt(connectionsElement.textContent);
+                connectionsElement.textContent = currentConnections + 1;
+            } else {
+                this.textContent = 'Follow';
+                this.classList.remove('btn-success');
+                showNotification('Developer unfollowed');
+                
+                // Update connections count
+                const connectionsElement = document.querySelector('.user-stat-value');
+                const currentConnections = parseInt(connectionsElement.textContent);
+                connectionsElement.textContent = currentConnections - 1;
+            }
+        }
+
+        // Show Notification
+        function showNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+                color: white;
+                padding: 15px 25px;
+                border-radius: 8px;
+                box-shadow: var(--box-shadow-hover);
+                z-index: 10000;
+                animation: slideIn 0.3s ease;
+                max-width: 400px;
+                font-weight: 500;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+            
+            // Add CSS animations if not already added
+            if (!document.querySelector('#notification-styles')) {
+                const style = document.createElement('style');
+                style.id = 'notification-styles';
+                style.textContent = `
+                    @keyframes slideIn {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    @keyframes slideOut {
+                        from { transform: translateX(0); opacity: 1; }
+                        to { transform: translateX(100%); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+    </script>
+</body>
+</html>
